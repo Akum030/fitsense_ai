@@ -1,6 +1,9 @@
-# FitSenseAI — Hackathon Submission Fields
+# FitSenseAI — HackAzards (Namespace) Submission Fields
 
-> Copy-paste these into the Devpost submission form.
+> **Track:** 🎙️ Sarvam Track — Build AI Applications with Sarvam AI
+> **Theme:** 🏥 HealthTech & Bio Platforms
+>
+> Copy-paste these into the submission form.
 
 ---
 
@@ -15,7 +18,7 @@ FitSenseAI — AI Gym Coach
 ## FIELD 2: Elevator Pitch (max 200 chars)
 
 ```
-Real-time AI gym coach that watches your workout via webcam, scores your form using pose detection, and interrupts mid-exercise in Hindi or English when you're doing it wrong.
+Voice-first AI gym coach powered by Sarvam AI: it watches your workout via webcam, scores your form, and interrupts you mid-exercise in natural Hindi or English when you're doing it wrong.
 ```
 
 ---
@@ -86,7 +89,7 @@ Everyone wants to work out correctly but can't afford a personal trainer. Generi
 ## FIELD 4: Built With
 
 ```
-TensorFlow.js, MoveNet Thunder, Google Gemini 2.5 Flash, Google GenAI SDK, Sarvam AI, React 18, TypeScript, Vite, TailwindCSS, Node.js, Express, WebSocket, Prisma, SQLite, Docker, Nginx
+Sarvam AI (saarika:v2.5 STT, bulbul:v2 TTS), TensorFlow.js, MoveNet Thunder, Google Gemini 2.5 Flash, Google GenAI SDK, React 18, TypeScript, Vite, TailwindCSS, Node.js, Express, WebSocket, Prisma, SQLite, Docker, Nginx
 ```
 
 ---
@@ -117,10 +120,12 @@ https://github.com/Akum030/formfit
 
 **Architecture Diagram:** Uploaded to Image Gallery (see docs/architecture-diagram.png in repo)
 
-**Category:** Live Agents 🗣️ (Real-time Audio/Vision interaction)
+**Track:** 🎙️ Sarvam Track — Build AI Applications with Sarvam AI
+
+**Theme:** 🏥 HealthTech & Bio Platforms (fitness & wellness tracking, AI-assisted form analysis)
 
 ---
 
 ## SUBMISSION TEXT — Project Story Summary
 
-FitSenseAI is a Live Agent that breaks the text-box paradigm: it **sees** your body through MoveNet pose detection, **hears** you speak in Hindi or English through Sarvam AI STT, and **speaks back** through Sarvam AI TTS — interrupting you mid-workout when your form breaks down, just like a human trainer would. Gemini 2.5 Flash powers all coaching intelligence, processing real-time form scores and user speech to generate contextually appropriate, bilingual corrections with the personality of a no-nonsense desi gym trainer.
+FitSenseAI is a **voice-first Sarvam AI application** that turns a webcam into a personal trainer. Its coach **hears** you speak natural Hindi or English through **Sarvam AI STT (`saarika:v2.5`)** and **speaks back** through **Sarvam AI TTS (`bulbul:v2`, speaker `anushka`)** in a continuous, interruptible duplex loop — the entire coaching conversation runs on Sarvam. MoveNet pose detection **sees** your body and scores your form per rep, and Gemini 2.5 Flash sits behind Sarvam as the intelligence engine, deciding *what* correction to say. The result: a no-nonsense desi gym trainer that yells "Arre bhai, ghutne bahar rakho!" the moment your squat breaks down — a genuinely useful HealthTech experience only possible because Sarvam makes the coach speak your language.

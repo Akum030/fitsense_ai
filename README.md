@@ -1,8 +1,22 @@
 # FitSenseAI 🥷 — AI Gym Coach
 
-**Live Agent** for the [Gemini Live Agent Challenge](https://geminiliveagentchallenge.devpost.com/)
+> **🏆 HackAzards (Namespace) Submission**
+> **Track:** 🎙️ Sarvam Track — Build AI Applications with Sarvam AI
+> **Theme:** 🏥 HealthTech & Bio Platforms
 
-FitSenseAI is a **real-time AI personal trainer** that watches your workout through the webcam, scores your form using pose detection, and coaches you in **Hindi or English** using a live voice agent that **interrupts mid-exercise** when your form breaks down — just like a real trainer.
+FitSenseAI is a **real-time AI personal trainer** powered by a **Sarvam AI voice agent**. It watches your workout through the webcam, scores your form using pose detection, and coaches you in **Hindi or English** — speaking, listening, and **interrupting you mid-exercise** the moment your form breaks down, just like a real desi trainer.
+
+The whole experience is **voice-first**: you never touch the keyboard mid-workout. You *talk* to your coach ("bhai meri form kaisi hai?") and it *talks back* — in natural Hindi — thanks to Sarvam AI's speech-to-text and text-to-speech running the entire conversational loop.
+
+### Why Sarvam AI is the core
+
+Sarvam isn't an add-on here — it's the product. A gym coach that can't *speak* to you in your language is just a dashboard. FitSenseAI's coach is usable only because Sarvam delivers:
+
+- **`saarika:v2.5` STT (hi-IN)** — understands the user speaking natural Hindi mid-rep, including transliterated Roman Hindi
+- **`bulbul:v2` TTS, speaker `anushka` (hi-IN)** — genuinely natural Hindi voice output; no generic multilingual TTS we tested came close on tone/energy for a desi trainer persona
+- **Continuous duplex loop** — listens without push-to-talk and is interruptible, so the coach feels alive
+
+> Gemini 2.5 Flash sits *behind* Sarvam as the coaching-intelligence engine — it decides *what* correction to say; Sarvam is *how* the coach hears and speaks it.
 
 🌐 **Live Demo:** https://fitsenseai.aidhunik.com  
 📦 **GitHub:** https://github.com/Akum030/formfit
@@ -50,6 +64,54 @@ FitSenseAI is a **real-time AI personal trainer** that watches your workout thro
 │           Nginx  ─  fitsenseai.aidhunik.com  (HTTPS/WSS)          │
 └──────────────────────────────────────────────────────────────────┘
 ```
+
+## 🎙️ Sarvam AI Voice Pipeline
+
+The entire coaching conversation is a **Sarvam-powered duplex loop**. Every spoken word in and out of FitSenseAI passes through Sarvam AI — Gemini only decides the *text* of a correction; Sarvam does all the *hearing* and *speaking*.
+
+```
+   USER speaks Hindi                                    COACH speaks Hindi
+  "bhai form kaisi hai?"                            "Arre bhai, ghutne bahar!"
+         │                                                     ▲
+         ▼                                                     │
+ ┌───────────────┐   WebSocket    ┌──────────────────┐        │
+ │ Mic           │  audio chunks  │  /ws/voice       │        │
+ │ MediaRecorder │───────────────▶│  (duplex stream) │        │
+ └───────────────┘                └────────┬─────────┘        │
+                                           │                  │
+                                           ▼                  │
+                            ╔══════════════════════════╗      │
+                            ║  SARVAM AI  STT          ║      │
+                            ║  saarika:v2.5  (hi-IN)   ║      │  ← Sarvam
+                            ║  audio ▶ Hindi text      ║      │
+                            ╚═════════════╤════════════╝      │
+                                          │ transcript        │
+                                          ▼                   │
+                            ┌──────────────────────────┐      │
+                            │  Gemini 2.5 Flash        │      │
+                            │  form score + transcript │      │  ← "what to say"
+                            │  ▶ short coaching text    │      │
+                            └─────────────┬────────────┘      │
+                                          │ reply text        │
+                                          ▼                   │
+                            ╔══════════════════════════╗      │
+                            ║  SARVAM AI  TTS          ║      │
+                            ║  bulbul:v2 / anushka     ║──────┘  ← Sarvam
+                            ║  Hindi text ▶ audio WAV  ║
+                            ╚══════════════════════════╝
+                                          │
+                                          ▼  (interruptible playback)
+                                   ┌───────────────┐
+                                   │ Speaker       │
+                                   │ Web Audio API │
+                                   └───────────────┘
+
+  ⏱️  Full loop: mic ▶ STT ▶ Gemini ▶ TTS ▶ speaker  in  < 2s
+  🔁  Continuous — no push-to-talk; user can interrupt the coach mid-sentence
+  🚨  Proactive path: form score < 40% triggers TTS directly (skips STT) for urgent correction
+```
+
+**Where Sarvam runs in the code:** [`backend/src/services/sarvamClient.ts`](backend/src/services/sarvamClient.ts) (STT + TTS calls) → orchestrated by [`backend/src/services/coachEngine.ts`](backend/src/services/coachEngine.ts) → streamed over [`backend/src/routes/voice.ts`](backend/src/routes/voice.ts) (`/ws/voice`).
 
 ## Tech Stack
 
